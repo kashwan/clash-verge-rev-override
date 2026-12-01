@@ -60,6 +60,10 @@ dns:
   nameserver:
     - "https://8.8.8.8/dns-query#🛰 自选节点"
     - "https://1.1.1.1/dns-query#🛰 自选节点"
+  # 显式清空，避免订阅自带的 fallback 继续生效：多一路直连/明文查询，
+  # 且 fallback-filter.geoip 会触发 GeoIP 数据库加载
+  fallback: []
+  fallback-filter: {}
 
 # ---------- 3. 域名嗅探：从 TLS SNI 还原真实域名，提升分流准确率 ----------
 sniffer:

@@ -10,11 +10,14 @@
 
 - **DNS 防泄露**：国内域名用国内 DoH 直查，其余域名通过代理节点查询（`#🛰 自选节点`），运营商看不到你的 DNS 请求。
 - **Fake-IP**：`198.18.0.0/16`，并为局域网、NTP、系统联网检测、Apple 更新等域名保留真实 IP。
+- **清理订阅 DNS**：显式清空 `fallback` / `fallback-filter`，避免订阅自带的备用查询继续发起明文解析或触发 GeoIP 数据库加载。
 - **域名嗅探**：从 TLS SNI / HTTP Host 还原真实域名，按 IP 直连的流量也能命中域名规则。
 - **全局覆写**：整体替换订阅自带的 `proxy-groups` 和 `rules`，节点通过 `include-all` 自动吸收，不写死任何节点名。
 - **规则集**：使用 MetaCubeX 的 `mrs` 规则集，覆盖广告域名与广告 IP、AI、YouTube、Netflix、TikTok、Telegram、国内域名/IP、私有地址。
 
 ## 使用前提（重要）
+
+需要 **Clash Verge Rev v2.5.5 或更新版本**。旧版的 Merge 会逐字段合并 `dns`，订阅里的 `fallback`、`fake-ip-filter` 条目会残留，防泄露效果不完整。
 
 Clash Verge Rev 的「应用设置」优先级高于 Merge，以下两项不关掉，配置会被丢弃并弹出橙色提示：
 
@@ -44,6 +47,8 @@ dns:
 ```
 
 以及 `dns.fake-ip-filter` 包含完整列表、`proxy-groups` 里有 `🛰 自选节点`。如果 `nameserver` 不是上面两项，说明「DNS 覆写」还开着。
+
+再确认 `dns.fallback` 为空（`[]`）、`dns.fallback-filter` 为空对象（`{}`）。如果不是，说明 Merge 没有生效或版本低于 v2.5.5。
 
 ## Windows 一键检查
 
